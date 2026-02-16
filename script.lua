@@ -23,6 +23,12 @@ function script:getModule() end
 --- @return InstanceUserdata
 function script:getState() end
 
+--- Register a path to a file relative to the script root that gets executed when added,
+--- and when the script gets reloaded. This method is useful for registering script resources, hooking into events,
+--- or hooking into certain mixins.
+--- @param location string A `require`-like path to the file to execute.
+function script:registerReloadable(location) end
+
 --- Register a resource that can be closed at will, OR when the script gets unloaded or reloaded.
 --- @param onClose function Function to be called when the resource is closed.
 --- @return ResourceRegistration
